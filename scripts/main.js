@@ -417,6 +417,31 @@ document.addEventListener('DOMContentLoaded', () => {
       'cta.seatTitle': 'ЗАЙМИ<br>СВОЁ <span class="text-accent">МЕСТО.</span>',
       'cta.seatNote': 'Не курс в записи. Забронированное кресло за столом на 10 недель живой практики.',
       'cta.btn': 'ЗАБРОНИРОВАТЬ МЕСТО <span aria-hidden="true">↗</span>',
+      'dg.nav.cta': 'Начать тест ↓',
+      'dg.hero.eyebrow': 'CHVRTK · Оценка уровня английского 2.0',
+      'dg.hero.title': 'Узнай свой<br>реальный <span class="text-accent">уровень.</span>',
+      'dg.hero.lead': '36 взвешенных вопросов по шкале CEFR от A1 до C2. Выбирайте наиболее точный вариант — без словаря и переводчика.',
+      'dg.spec.1': '36 вопросов · 15–20 минут',
+      'dg.spec.3': '126 взвешенных баллов + порог уровней CEFR',
+      'dg.hint': 'Без словарей и переводчиков · Выберите наиболее точный вариант',
+      'dg.btn.prev': '← Назад',
+      'dg.btn.next': 'Далее →',
+      'dg.btn.finish': 'Завершить тест <span aria-hidden="true">↗</span>',
+      'dg.matrix.toggle': 'Карта вопросов (01–36)',
+      'dg.res.kicker': 'ПОДТВЕРЖДЁННЫЙ ПОРОГ CEFR',
+      'dg.res.weightedLabel': 'ВЗВЕШЕННЫЙ БАЛЛ',
+      'dg.res.gateTitle': 'Порог по уровням CEFR (минимум 4/6 подряд с A1)',
+      'dg.res.catTitle': 'Точность по категориям',
+      'dg.res.recKicker': 'РЕКОМЕНДУЕМЫЙ СЛЕДУЮЩИЙ ШАГ',
+      'dg.res.recCta': 'Перейти к формату <span aria-hidden="true">↗</span>',
+      'dg.res.tg': 'Записаться на 5–7 мин Speaking Check в Telegram ↗',
+      'dg.btn.restart': '↺ Пройти тест заново',
+      'dg.m.label': 'Точная диагностика',
+      'dg.m.title': 'Реальный CEFR требует<br><span class="text-accent">трёх этапов.</span>',
+      'dg.m.s1': 'Грамматика, точность лексики и идиоматические выражения на уровнях A1–C2.',
+      'dg.m.s2': 'Понимание реальной беглой речи, рабочих спецификаций и подтекста.',
+      'dg.m.s3': '5–7 минут живого разговора с преподавателем по критериям CEFR — ведь грамматика C1 часто сочетается с устной речью B1.',
+      'dg.footer': 'Точная диагностика перед стартом'
     }
   };
 
@@ -761,6 +786,318 @@ document.addEventListener('DOMContentLoaded', () => {
         seatFigure.style.transform = `translate3d(0, calc(10% + ${(offset * -18).toFixed(1)}px), 0)`;
       }
     }, { passive: true });
+  }
+
+
+  /* 12. CHVRTK English Placement Assessment 2.0 (36 Questions, CEFR A1-C2) */
+  const dgQuestionView = document.getElementById('dgQuestionView');
+  if (dgQuestionView) {
+    const questions = [
+      // A1 (weight 1)
+      { level: 'A1', weight: 1, cat: 'Grammar', idxInLevel: 1, q: 'My brother ___ in London.', opts: ['live', 'lives', 'living'], ans: 1 },
+      { level: 'A1', weight: 1, cat: 'Grammar', idxInLevel: 2, q: 'There ___ two books on the table.', opts: ['is', 'are', 'be'], ans: 1 },
+      { level: 'A1', weight: 1, cat: 'Vocabulary', idxInLevel: 3, q: "What is the opposite of 'expensive'?", opts: ['cheap', 'rich', 'valuable'], ans: 0 },
+      { level: 'A1', weight: 1, cat: 'Vocabulary', idxInLevel: 4, q: 'She is very ___: she always tells the truth.', opts: ['honest', 'lazy', 'nervous'], ans: 0 },
+      { level: 'A1', weight: 1, cat: 'Expressions', idxInLevel: 5, q: "What does 'How are you doing?' usually mean?", opts: ['What is your job?', 'How are you?', 'Where are you going?'], ans: 1 },
+      { level: 'A1', weight: 1, cat: 'Expressions', idxInLevel: 6, q: "Choose the natural response: 'Would you like some coffee?'", opts: ['Yes, please.', 'Yes, I like.', 'Yes, I would like.'], ans: 0 },
+
+      // A2 (weight 2)
+      { level: 'A2', weight: 2, cat: 'Grammar', idxInLevel: 1, q: 'I ___ this movie three times already.', opts: ['saw', 'have seen', 'am seeing'], ans: 1 },
+      { level: 'A2', weight: 2, cat: 'Grammar', idxInLevel: 2, q: 'When I called her, she ___ dinner.', opts: ['cooked', 'has cooked', 'was cooking'], ans: 2 },
+      { level: 'A2', weight: 2, cat: 'Vocabulary', idxInLevel: 3, q: "What does 'borrow' mean?", opts: ['To give something temporarily', 'To take something temporarily and return it', 'To buy something at a discount'], ans: 1 },
+      { level: 'A2', weight: 2, cat: 'Vocabulary', idxInLevel: 4, q: 'The instructions were quite ___, so everyone understood them.', opts: ['confusing', 'clear', 'complicated'], ans: 1 },
+      { level: 'A2', weight: 2, cat: 'Expressions', idxInLevel: 5, q: "What does 'look after' mean?", opts: ['Search for', 'Take care of', 'Look at'], ans: 1 },
+      { level: 'A2', weight: 2, cat: 'Expressions', idxInLevel: 6, q: "If someone says 'Never mind', they usually mean:", opts: ["Don't worry about it", 'Remember this carefully', 'I completely disagree'], ans: 0 },
+
+      // B1 (weight 3)
+      { level: 'B1', weight: 3, cat: 'Grammar', idxInLevel: 1, q: 'If I had known about the meeting, I ___ earlier.', opts: ['would come', 'would have come', 'will come'], ans: 1 },
+      { level: 'B1', weight: 3, cat: 'Grammar', idxInLevel: 2, q: 'The new bridge ___ by the end of next year.', opts: ['will complete', 'will have been completed', 'has completed'], ans: 1 },
+      { level: 'B1', weight: 3, cat: 'Vocabulary', idxInLevel: 3, q: "What does 'to achieve' mean?", opts: ['To successfully reach a goal', 'To avoid a responsibility', 'To postpone a decision'], ans: 0 },
+      { level: 'B1', weight: 3, cat: 'Vocabulary', idxInLevel: 4, q: 'The company needs to ___ its expenses.', opts: ['reduce', 'rise', 'increase up'], ans: 0 },
+      { level: 'B1', weight: 3, cat: 'Expressions', idxInLevel: 5, q: "What does 'to run out of something' mean?", opts: ['To escape from a place', 'To have no more of something', 'To use something repeatedly'], ans: 1 },
+      { level: 'B1', weight: 3, cat: 'Expressions', idxInLevel: 6, q: "What does 'I'm looking forward to hearing from you' express?", opts: ['Concern about a past event', 'Excitement about a future response', 'Disappointment with a decision'], ans: 1 },
+
+      // B2 (weight 4)
+      { level: 'B2', weight: 4, cat: 'Grammar', idxInLevel: 1, q: 'Not only ___ the deadline, but he also exceeded expectations.', opts: ['he met', 'did he meet', 'he did meet'], ans: 1 },
+      { level: 'B2', weight: 4, cat: 'Grammar', idxInLevel: 2, q: "I'd rather you ___ me before making that decision.", opts: ['consult', 'consulted', 'will consult'], ans: 1 },
+      { level: 'B2', weight: 4, cat: 'Vocabulary', idxInLevel: 3, q: "Choose the closest meaning of 'substantial'.", opts: ['Insignificant', 'Considerable', 'Temporary'], ans: 1 },
+      { level: 'B2', weight: 4, cat: 'Vocabulary', idxInLevel: 4, q: 'The proposal was rejected because it lacked sufficient ___.', opts: ['evidence', 'evident', 'evidently'], ans: 0 },
+      { level: 'B2', weight: 4, cat: 'Expressions', idxInLevel: 5, q: "What does 'to get the ball rolling' mean?", opts: ['To start an activity or process', 'To finish a difficult task', 'To avoid getting involved'], ans: 0 },
+      { level: 'B2', weight: 4, cat: 'Expressions', idxInLevel: 6, q: "What does 'to be on the same page' mean?", opts: ['To read the same document', 'To have the same understanding', 'To compete for the same position'], ans: 1 },
+
+      // C1 (weight 5)
+      { level: 'C1', weight: 5, cat: 'Grammar', idxInLevel: 1, q: 'Were it not for her support, we ___ the project.', opts: ['would not have completed', 'will not complete', 'had not completed'], ans: 0 },
+      { level: 'C1', weight: 5, cat: 'Grammar', idxInLevel: 2, q: 'The report, ___ findings were published yesterday, has attracted attention.', opts: ['which', 'whose', 'that'], ans: 1 },
+      { level: 'C1', weight: 5, cat: 'Vocabulary', idxInLevel: 3, q: "What does 'to mitigate' mean?", opts: ['To make something less severe', 'To make something permanent', 'To examine something in detail'], ans: 0 },
+      { level: 'C1', weight: 5, cat: 'Vocabulary', idxInLevel: 4, q: 'His argument was compelling, but ultimately ___.', opts: ['persuasive', 'flawed', 'convincing'], ans: 1 },
+      { level: 'C1', weight: 5, cat: 'Expressions', idxInLevel: 5, q: "What does 'to leave no stone unturned' mean?", opts: ['To avoid unnecessary effort', 'To investigate every possible option', 'To deliberately hide information'], ans: 1 },
+      { level: 'C1', weight: 5, cat: 'Expressions', idxInLevel: 6, q: "If a project is 'on the back burner', it is:", opts: ['Being given the highest priority', 'Temporarily receiving little attention', 'Already completed successfully'], ans: 1 },
+
+      // C2 (weight 6)
+      { level: 'C2', weight: 6, cat: 'Grammar', idxInLevel: 1, q: 'Scarcely ___ the announcement when the objections began.', opts: ['had he made', 'he had made', 'did he made'], ans: 0 },
+      { level: 'C2', weight: 6, cat: 'Grammar', idxInLevel: 2, q: 'Much as I ___ the proposal, I cannot support its implementation.', opts: ['admire', 'am admiring', 'will admire'], ans: 0 },
+      { level: 'C2', weight: 6, cat: 'Vocabulary', idxInLevel: 3, q: "What does 'obfuscate' mean?", opts: ['To make something deliberately unclear', 'To make something legally binding', 'To prove something beyond doubt'], ans: 0 },
+      { level: 'C2', weight: 6, cat: 'Vocabulary', idxInLevel: 4, q: "Her response was remarkably 'equivocal'. This means it was:", opts: ['Clear and unequivocal', 'Open to more than one interpretation', 'Direct and confrontational'], ans: 1 },
+      { level: 'C2', weight: 6, cat: 'Expressions', idxInLevel: 5, q: "What does 'to cut no ice' mean?", opts: ['To have no influence or effect', 'To resolve a disagreement', 'To make a difficult situation worse'], ans: 0 },
+      { level: 'C2', weight: 6, cat: 'Expressions', idxInLevel: 6, q: "What does 'to split hairs' mean?", opts: ['To focus on insignificant distinctions', 'To divide responsibilities equally', 'To avoid making a decision'], ans: 0 }
+    ];
+
+    let currentIdx = 0;
+    const userAnswers = Array(questions.length).fill(null);
+
+    const cefrBadge = document.getElementById('dgCefrBadge');
+    const catLabel = document.getElementById('dgCatLabel');
+    const progressText = document.getElementById('dgProgressText');
+    const progressFill = document.getElementById('dgProgressFill');
+    const qNumEl = document.getElementById('dgQNum');
+    const promptEl = document.getElementById('dgPrompt');
+    const optionsEl = document.getElementById('dgOptions');
+    const prevBtn = document.getElementById('dgPrevBtn');
+    const nextBtn = document.getElementById('dgNextBtn');
+    const finishBtn = document.getElementById('dgFinishBtn');
+    const unansweredNote = document.getElementById('dgUnansweredNote');
+    const matrixEl = document.getElementById('dgMatrix');
+    const resultView = document.getElementById('dgResultView');
+    const restartBtn = document.getElementById('dgRestartBtn');
+
+    const renderMatrix = () => {
+      matrixEl.innerHTML = '';
+      questions.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dg-dot-btn' +
+          (userAnswers[i] !== null ? ' is-answered' : '') +
+          (i === currentIdx ? ' is-current' : '');
+        dot.textContent = String(i + 1).padStart(2, '0');
+        dot.addEventListener('click', () => {
+          currentIdx = i;
+          renderCurrent();
+        });
+        matrixEl.appendChild(dot);
+      });
+    };
+
+    const renderCurrent = () => {
+      const item = questions[currentIdx];
+      const answeredCount = userAnswers.filter((a) => a !== null).length;
+      const isRu = document.documentElement.lang === 'ru';
+
+      cefrBadge.textContent = isRu
+        ? `${item.level} · ${item.weight} ${item.weight === 1 ? 'БАЛЛ' : item.weight < 5 ? 'БАЛЛА' : 'БАЛЛОВ'}`
+        : `${item.level} · ${item.weight} ${item.weight === 1 ? 'POINT' : 'POINTS'} PER ANSWER`;
+
+      catLabel.textContent = `${item.cat} · ${item.idxInLevel}/6 · ${item.weight} pt`;
+      progressText.textContent = isRu
+        ? `Прогресс: ${answeredCount} / 36`
+        : `Progress: ${answeredCount} / 36`;
+      progressFill.style.width = `${((answeredCount / questions.length) * 100).toFixed(1)}%`;
+
+      qNumEl.textContent = isRu
+        ? `ВОПРОС ${String(currentIdx + 1).padStart(2, '0')} ИЗ 36`
+        : `QUESTION ${String(currentIdx + 1).padStart(2, '0')} OF 36`;
+      promptEl.textContent = item.q;
+
+      optionsEl.innerHTML = '';
+      const letters = ['A', 'B', 'C'];
+      item.opts.forEach((optText, oIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dg-option' + (userAnswers[currentIdx] === oIdx ? ' is-selected' : '');
+        btn.innerHTML = `<span class="dg-opt-key">${letters[oIdx]}.</span><span>${optText}</span>`;
+        btn.addEventListener('click', () => {
+          userAnswers[currentIdx] = oIdx;
+          if (currentIdx < questions.length - 1) {
+            currentIdx += 1;
+          }
+          renderCurrent();
+        });
+        optionsEl.appendChild(btn);
+      });
+
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.disabled = currentIdx === questions.length - 1;
+
+      const remaining = questions.length - answeredCount;
+      finishBtn.disabled = remaining > 0;
+      unansweredNote.textContent = remaining === 0
+        ? (isRu ? 'Все 36 ответов получены.' : 'All 36 questions answered.')
+        : (isRu
+          ? `Ответьте на все 36 вопросов (осталось ${remaining}).`
+          : `Answer all 36 questions to receive your result (${remaining} left).`);
+
+      renderMatrix();
+    };
+
+    const calculateAndShowResult = () => {
+      const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+      const levelStats = {
+        A1: { correct: 0, weight: 1 },
+        A2: { correct: 0, weight: 2 },
+        B1: { correct: 0, weight: 3 },
+        B2: { correct: 0, weight: 4 },
+        C1: { correct: 0, weight: 5 },
+        C2: { correct: 0, weight: 6 }
+      };
+      const catStats = {
+        Grammar: { correct: 0, total: 12 },
+        Vocabulary: { correct: 0, total: 12 },
+        Expressions: { correct: 0, total: 12 }
+      };
+
+      let weightedScore = 0;
+
+      questions.forEach((q, i) => {
+        const isCorrect = userAnswers[i] === q.ans;
+        if (isCorrect) {
+          levelStats[q.level].correct += 1;
+          catStats[q.cat].correct += 1;
+          weightedScore += q.weight;
+        }
+      });
+
+      // Sequential threshold: >= 4/6 required at each level without skipping prior levels
+      let confirmedLevel = 'Pre-A1';
+      let chainBroken = false;
+      const levelEvaluations = levels.map((lvl) => {
+        const passedRaw = levelStats[lvl].correct >= 4;
+        const confirmed = !chainBroken && passedRaw;
+        if (confirmed) {
+          confirmedLevel = lvl;
+        } else {
+          chainBroken = true;
+        }
+        return {
+          lvl,
+          correct: levelStats[lvl].correct,
+          passedRaw,
+          confirmed
+        };
+      });
+
+      const isRu = document.documentElement.lang === 'ru';
+      const levelNames = {
+        'Pre-A1': isRu ? 'Pre-A1 · Начальный уровень' : 'Pre-A1 · Starter Foundation',
+        A1: isRu ? 'A1 · Elementary' : 'A1 · Elementary',
+        A2: isRu ? 'A2 · Pre-Intermediate' : 'A2 · Pre-Intermediate',
+        B1: isRu ? 'B1 · Intermediate' : 'B1 · Intermediate',
+        B2: isRu ? 'B2 · Upper-Intermediate' : 'B2 · Upper-Intermediate',
+        C1: isRu ? 'C1 · Advanced' : 'C1 · Advanced',
+        C2: isRu ? 'C2 · Mastery / Proficiency' : 'C2 · Mastery / Proficiency'
+      };
+
+      document.getElementById('resLevelTitle').textContent = levelNames[confirmedLevel];
+      document.getElementById('resWeightedScore').textContent = `${weightedScore} / 126`;
+
+      const hasUnconfirmedHigher = levelEvaluations.some((e) => e.passedRaw && !e.confirmed);
+      document.getElementById('resSummaryText').textContent = isRu
+        ? `Подтверждённый порог: ${confirmedLevel} (минимум 4 из 6 правильных ответов на каждом уровне подряд).` +
+          (hasUnconfirmedHigher
+            ? ' Вы показали хорошие результаты на более высоких уровнях, но пробелы в базовых конструкциях не позволили засчитать их автоматически.'
+            : ' Ваш профиль ровный без критических провалов в базовых конструкциях.')
+        : `Confirmed CEFR gate: ${confirmedLevel} (requires at least 4/6 correct sequentially from A1 upward).` +
+          (hasUnconfirmedHigher
+            ? ' You scored well on higher-tier items, but foundational gaps below capped your confirmed level.'
+            : ' Your structural foundation is consistent across passed levels.');
+
+      const cefrGrid = document.getElementById('resCefrGrid');
+      cefrGrid.innerHTML = levelEvaluations.map((ev) => {
+        const cls = ev.confirmed ? 'is-passed' : (ev.passedRaw ? 'is-unconfirmed' : '');
+        const statusTxt = ev.confirmed
+          ? (isRu ? 'Пройден' : 'Passed')
+          : ev.passedRaw
+            ? (isRu ? 'Не засчитан (база)' : 'Gated below')
+            : (isRu ? 'Ниже порога' : 'Below 4/6');
+        return `
+          <div class="cefr-card ${cls}">
+            <span class="cefr-lvl">${ev.lvl}</span>
+            <span class="cefr-score">${ev.correct} / 6</span>
+            <span class="cefr-status">${statusTxt}</span>
+          </div>
+        `;
+      }).join('');
+
+      const catGrid = document.getElementById('resCatGrid');
+      catGrid.innerHTML = Object.entries(catStats).map(([name, st]) => `
+        <div class="cat-card">
+          <span>${name}</span>
+          <strong>${st.correct} / ${st.total}</strong>
+        </div>
+      `).join('');
+
+      // Program recommendation
+      let recTitle;
+      let recDesc;
+      let recHref;
+
+      if (confirmedLevel === 'Pre-A1' || confirmedLevel === 'A1' || confirmedLevel === 'A2') {
+        recTitle = isRu ? 'Индивидуальная база + Speaking Calibration' : 'Foundational Calibration + Speaking Check';
+        recDesc = isRu
+          ? 'Сначала укрепим грамматический каркас и базовую беглость речи, чтобы уверенно выйти на рабочий B1.'
+          : 'Build core structural accuracy and live speaking comfort before entering high-pressure cohort sprints.';
+        recHref = 'https://t.me/chvrtk';
+      } else if (confirmedLevel === 'B1') {
+        recTitle = 'Speaking Lab (10 Weeks)';
+        recDesc = isRu
+          ? 'У вас есть рабочий фундамент B1. Идеальный момент для 10-недельного потока живой практики в группе из 4 человек, чтобы убрать языковой барьер.'
+          : 'You have a working B1 base. Ideal timing for a 10-week, 4-person Speaking Lab cohort to turn passive knowledge into fluent speech.';
+        recHref = 'speakinglab.html';
+      } else {
+        recTitle = 'English for IT · Interview & Executive Prep';
+        recDesc = isRu
+          ? 'Ваш уровень знаний (B2+) позволяет готовиться к международным интервью, защите архитектуры и сложным переговорам.'
+          : 'Your structural command (B2+) is ready for international interview defense, architectural trade-offs, and high-stakes communication.';
+        recHref = 'english-for-it.html';
+      }
+
+      document.getElementById('resRecTitle').textContent = recTitle;
+      document.getElementById('resRecDesc').textContent = recDesc;
+      document.getElementById('resRecCta').setAttribute('href', recHref);
+
+      dgQuestionView.hidden = true;
+      resultView.hidden = false;
+    };
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIdx > 0) {
+        currentIdx -= 1;
+        renderCurrent();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentIdx < questions.length - 1) {
+        currentIdx += 1;
+        renderCurrent();
+      }
+    });
+
+    finishBtn.addEventListener('click', () => {
+      if (userAnswers.every((a) => a !== null)) {
+        calculateAndShowResult();
+      }
+    });
+
+    restartBtn.addEventListener('click', () => {
+      currentIdx = 0;
+      userAnswers.fill(null);
+      resultView.hidden = true;
+      dgQuestionView.hidden = false;
+      renderCurrent();
+    });
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setTimeout(() => {
+          if (!resultView.hidden) {
+            calculateAndShowResult();
+          } else {
+            renderCurrent();
+          }
+        }, 190);
+      });
+    });
+
+    renderCurrent();
   }
 
 

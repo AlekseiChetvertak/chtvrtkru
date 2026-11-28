@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>Placement Assessment 2.0 — CHVRTK</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/diagnostic.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand-mark" href="index.html">
+        CHVRTK <span>/ PLACEMENT 2.0</span>
+      </a>
+      <nav class="header-nav" aria-label="Page navigation">
+        <a href="speakinglab.html">Speaking Lab</a>
+        <a href="english-for-it.html">English for IT</a>
+        <a href="partners.html">Partners</a>
+
+        <div class="lang-switch" data-lang="en" role="group" aria-label="Language switcher">
+          <span class="lang-pill" aria-hidden="true"></span>
+          <button type="button" class="lang-btn is-active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="ru">RU</button>
+        </div>
+
+        <a class="header-cta" href="#assessment" data-i18n="dg.nav.cta">Start test ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="dg-hero shell">
+      <div class="scrub-item" data-scrub="up">
+        <p class="eyebrow" data-i18n="dg.hero.eyebrow">CHVRTK · English Placement Assessment 2.0</p>
+        <h1 class="dg-title" data-i18n-html="dg.hero.title">
+          Measure your<br>
+          real <span class="text-accent">ceiling.</span>
+        </h1>
+        <p class="dg-lead" data-i18n="dg.hero.lead">
+          36 weighted questions across CEFR levels A1 to C2. Choose the most accurate option — without a dictionary or translator.
+        </p>
+
+        <div class="dg-specs-strip">
+          <div class="dg-spec-cell">
+            <span>STRUCTURE</span>
+            <strong data-i18n="dg.spec.1">36 Questions · 15–20 min</strong>
+          </div>
+          <div class="dg-spec-cell">
+            <span>CATEGORIES</span>
+            <strong>Grammar (12) · Vocabulary (12) · Expressions (12)</strong>
+          </div>
+          <div class="dg-spec-cell">
+            <span>SCORING ENGINE</span>
+            <strong data-i18n="dg.spec.3">126 Weighted Pts + Sequential CEFR Gate</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 36-QUESTION ASSESSMENT ENGINE -->
+    <section class="dg-section" id="assessment">
+      <div class="shell">
+        <div class="dg-console scrub-item" data-scrub="up">
+          <!-- Top Status & Progress -->
+          <div class="dg-topbar">
+            <div class="dg-meta-left">
+              <span class="dg-level-pill" id="dgCefrBadge">A1 · 1 PT PER ANSWER</span>
+              <span class="dg-cat-label" id="dgCatLabel">Grammar · 1/6 · 1 point</span>
+            </div>
+            <div class="dg-meta-right">
+              <span class="dg-progress-text" id="dgProgressText">Progress: 0 / 36</span>
+            </div>
+          </div>
+
+          <div class="dg-progress" aria-hidden="true">
+            <div class="dg-progress-fill" id="dgProgressFill"></div>
+          </div>
+
+          <!-- Active Question View -->
+          <div class="dg-question-view" id="dgQuestionView">
+            <div class="dg-q-header">
+              <span class="dg-q-num" id="dgQNum">QUESTION 01 OF 36</span>
+              <span class="dg-rule-hint" data-i18n="dg.hint">No dictionaries or translators · Choose the most accurate option</span>
+            </div>
+
+            <h2 class="dg-prompt" id="dgPrompt"></h2>
+
+            <div class="dg-options" id="dgOptions" role="radiogroup"></div>
+
+            <!-- Navigation & Finish Bar -->
+            <div class="dg-controls">
+              <div class="dg-nav-pair">
+                <button type="button" class="dg-btn-ghost" id="dgPrevBtn" disabled data-i18n="dg.btn.prev">
+                  ← Previous
+                </button>
+                <button type="button" class="dg-btn-ghost" id="dgNextBtn" data-i18n="dg.btn.next">
+                  Next →
+                </button>
+              </div>
+
+              <div class="dg-finish-wrap">
+                <span class="dg-unanswered-note" id="dgUnansweredNote">Answer all 36 questions to receive your result.</span>
+                <button type="button" class="cta" id="dgFinishBtn" disabled data-i18n-html="dg.btn.finish">
+                  Finish assessment <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Matrix (01..36) -->
+            <details class="dg-matrix-drawer">
+              <summary data-i18n="dg.matrix.toggle">Question map (01–36)</summary>
+              <div class="dg-matrix" id="dgMatrix"></div>
+            </details>
+          </div>
+
+          <!-- Assessment Result View -->
+          <div class="dg-result-view" id="dgResultView" hidden>
+            <div class="res-header">
+              <div>
+                <span class="res-kicker" data-i18n="dg.res.kicker">CONFIRMED CEFR THRESHOLD</span>
+                <h2 class="res-level" id="resLevelTitle">B2 · Upper-Intermediate</h2>
+              </div>
+              <div class="res-score-box">
+                <span class="res-score-label" data-i18n="dg.res.weightedLabel">WEIGHTED SCORE</span>
+                <strong class="res-score-val" id="resWeightedScore">0 / 126</strong>
+              </div>
+            </div>
+
+            <p class="res-summary" id="resSummaryText"></p>
+
+            <!-- Level-by-Level Gate Breakdown (A1..C2) -->
+            <div class="res-block">
+              <h3 class="res-block-title" data-i18n="dg.res.gateTitle">CEFR Level Gate (Minimum 4/6 required sequentially)</h3>
+              <div class="cefr-grid" id="resCefrGrid"></div>
+            </div>
+
+            <!-- Category Breakdown -->
+            <div class="res-block">
+              <h3 class="res-block-title" data-i18n="dg.res.catTitle">Skill Category Accuracy</h3>
+              <div class="cat-grid" id="resCatGrid"></div>
+            </div>
+
+            <!-- Next Step Recommendation -->
+            <div class="res-rec-card">
+              <div>
+                <span class="rec-kicker" data-i18n="dg.res.recKicker">RECOMMENDED NEXT STEP</span>
+                <h3 class="rec-title" id="resRecTitle"></h3>
+                <p class="rec-desc" id="resRecDesc"></p>
+              </div>
+              <div class="res-rec-actions">
+                <a class="cta" id="resRecCta" href="speakinglab.html" data-i18n-html="dg.res.recCta">
+                  Explore program <span aria-hidden="true">↗</span>
+                </a>
+                <a class="dg-tg-link" href="https://t.me/chvrtk" target="_blank" rel="noopener noreferrer" data-i18n="dg.res.tg">
+                  Book 5–7 min Speaking Check in Telegram ↗
+                </a>
+              </div>
+            </div>
+
+            <button type="button" class="dg-btn-ghost" id="dgRestartBtn" data-i18n="dg.btn.restart">
+              ↺ Retake assessment
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-STAGE FULL DIAGNOSTIC METHODOLOGY -->
+    <section class="dg-method-section">
+      <div class="shell">
+        <div class="scrub-item" data-scrub="left">
+          <p class="section-label" data-i18n="dg.m.label">Beyond Multiple Choice</p>
+          <h2 class="dg-method-heading" data-i18n-html="dg.m.title">
+            True CEFR requires<br>
+            <span class="text-accent">three dimensions.</span>
+          </h2>
+        </div>
+
+        <div class="stages-3-grid">
+          <article class="stage3-card is-current scrub-item" data-scrub="up">
+            <span class="s3-num">01 · THIS TEST</span>
+            <h3 class="s3-title">Knowledge Assessment</h3>
+            <p class="s3-desc" data-i18n="dg.m.s1">
+              Grammar structures, vocabulary precision, and idiomatic expressions across A1–C2.
+            </p>
+          </article>
+
+          <article class="stage3-card scrub-item" data-scrub="up">
+            <span class="s3-num">02 · COMPREHENSION</span>
+            <h3 class="s3-title">Reading & Listening</h3>
+            <p class="s3-desc" data-i18n="dg.m.s2">
+              Processing authentic technical specs, fast speech, and implicit context.
+            </p>
+          </article>
+
+          <article class="stage3-card scrub-item" data-scrub="up">
+            <span class="s3-num">03 · LIVE CALIBRATION</span>
+            <h3 class="s3-title">Speaking Assessment</h3>
+            <p class="s3-desc" data-i18n="dg.m.s3">
+              5–7 minutes of live conversation with an instructor by CEFR criteria — because C1 grammar often pairs with B1 speaking.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND FINALE -->
+    <section class="dg-finale shell">
+      <div class="brand-word" aria-label="CHVRTK">
+        <span style="--i: 0" aria-hidden="true">C</span>
+        <span style="--i: 1" aria-hidden="true">H</span>
+        <span style="--i: 2" aria-hidden="true">V</span>
+        <span style="--i: 3" aria-hidden="true">R</span>
+        <span style="--i: 4" aria-hidden="true">T</span>
+        <span style="--i: 5" aria-hidden="true">K</span>
+      </div>
+      <p class="brand-subline" data-i18n-html="brand.sub">Make them <b class="text-accent">hear you.</b></p>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <strong>CHVRTK.RU / PLACEMENT ASSESSMENT 2.0</strong>
+    <span data-i18n="dg.footer">Clarity before commitment</span>
+    <span>© 2026</span>
+  </footer>
+
+  <script src="scripts/main.js" defer></script>
+</body>
+</html>
